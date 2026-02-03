@@ -1,193 +1,114 @@
 <!DOCTYPE html>
-<html>
-<head>
-<title>Ship Detection & Explainable AI using YOLOv8</title>
-
-<!-- Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-<style>
-body {
-    font-family: 'Segoe UI', Arial;
-    margin: 0;
-    padding: 0;
-    background-color: #f4f6f8;
-}
-
-.container {
-    width: 85%;
-    margin: auto;
-    padding: 20px;
-}
-
-header {
-    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-    color: white;
-    padding: 20px;
-    text-align: center;
-    border-radius: 10px;
-}
-
-h1, h2, h3 {
-    color: #203a43;
-}
-
-.section {
-    background: white;
-    padding: 20px;
-    margin-top: 15px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px #ccc;
-    transition: transform 0.2s;
-}
-
-.section:hover {
-    transform: scale(1.01);
-}
-
-ul {
-    list-style: none;
-}
-
-li {
-    padding: 5px;
-}
-
-.footer {
-    text-align: center;
-    padding: 20px;
-    margin-top: 20px;
-    background: #203a43;
-    color: white;
-    border-radius: 10px;
-}
-
-a {
-    text-decoration: none;
-    color: #1a73e8;
-}
-
-.code {
-    background: #1e1e1e;
-    color: #00ff00;
-    padding: 10px;
-    border-radius: 8px;
-    font-family: Consolas;
-}
-
-.badge {
-    background: #2c5364;
-    color: white;
-    padding: 6px 10px;
-    border-radius: 8px;
-    margin-right: 5px;
-}
-
-</style>
-</head>
+<html lang="en">
 
 <body>
 
-<div class="container">
+<div class="container fade">
 
 <header>
-<h1><i class="fa-solid fa-ship"></i> Ship Detection using YOLOv8 with Explainable AI</h1>
-<p>Object Detection & Interpretability for Maritime Applications</p>
+<h1>🚢 Ship Detection using YOLOv8 + Explainable AI 🤖</h1>
+<p>Advanced Object Detection with Transparent and Interpretable Deep Learning 🔍</p>
 </header>
 
+
 <div class="section">
-<h2><i class="fa fa-info-circle"></i> Introduction</h2>
+<h2>📘 Introduction</h2>
 
 <p>
-This repository demonstrates an end-to-end pipeline for detecting ships in aerial images using the state-of-the-art YOLOv8 object detection model.
-In addition to accurate detection, the project integrates Explainable AI (XAI) techniques to help understand how and why the model makes predictions.
+This repository presents a complete implementation of <b>ship detection from aerial imagery</b> using the state-of-the-art <b>YOLOv8 object detection framework</b> combined with practical <b>Explainable AI (XAI)</b> methodologies.
 </p>
 
 <p>
-The project is designed for researchers, students, and professionals interested in computer vision applications in maritime safety, surveillance, and remote sensing.
+The project not only focuses on achieving accurate detection performance but also emphasizes <b>model transparency, interpretability, and decision understanding</b>—critical aspects for deploying AI systems in real-world maritime and defense applications.
+</p>
+
+<p>
+The workflow demonstrates how modern deep learning models can be transformed from black-box predictors into interpretable and trustworthy decision-support systems.
 </p>
 </div>
 
 
 <div class="section">
-<h2><i class="fa fa-list"></i> Table of Contents</h2>
+<h2>📚 Table of Contents</h2>
 <ul>
-<li>Introduction</li>
-<li>Objective</li>
-<li>Business Goal</li>
-<li>Datasets</li>
-<li>Analysis</li>
-<li>Conclusions</li>
-<li>Acknowledgement</li>
-<li>How to Use This Repository</li>
+<li>🚀 Introduction</li>
+<li>🎯 Objective</li>
+<li>💼 Business Goal</li>
+<li>🗄️ Datasets</li>
+<li>📊 Analysis & Methodology</li>
+<li>⚠ Limitations</li>
+<li>✅ Conclusions</li>
+<li>🙏 Acknowledgement</li>
+<li>🛠️ How to Use This Repository</li>
 </ul>
-</div>
-
-
-<div class="section">
-<h2><i class="fa fa-bullseye"></i> Objective</h2>
-
-<p>
-The primary objective of this project is to:
-</p>
-
-<ul>
-<li>Detect ships accurately from aerial images</li>
-<li>Train a YOLOv8 model on real-world maritime data</li>
-<li>Interpret predictions using Explainable AI techniques</li>
-<li>Build an interactive workflow for visualization</li>
-</ul>
-</div>
-
-
-<div class="section">
-<h2><i class="fa fa-briefcase"></i> Business Goal</h2>
-
-<p>
-Ship detection has multiple real-world applications:
-</p>
-
-<ul>
-<li>Maritime safety and collision avoidance</li>
-<li>Illegal fishing detection</li>
-<li>Border and coastal surveillance</li>
-<li>Marine traffic monitoring</li>
-<li>Defense and security intelligence</li>
-</ul>
-
-<p>
-By adding Explainable AI on top of object detection, the system becomes more transparent, trustworthy, and decision-ready for real operational use.
-</p>
-
 </div>
 
 
 
 <div class="section">
-<h2><i class="fa fa-database"></i> Datasets</h2>
+<h2>🎯 Objective</h2>
 
-<h3>Data Definition</h3>
-
-<p>
-The dataset used in this project contains aerial images annotated specifically for ship detection.
-All annotations are provided in YOLO format with precise bounding boxes around vessels.
-</p>
-
-<h3>About the Data</h3>
+<p>The core objectives of this project are:</p>
 
 <ul>
-<li>Total Images: ~26,900</li>
-<li>Annotation Type: YOLO Bounding Boxes</li>
-<li>Single Class: <b>Ship</b></li>
-<li>Split: Train / Validation / Test</li>
-<li>Image Source: Satellite & Aerial Imagery</li>
+<li>🔎 Develop an automated system for accurate ship detection from aerial images</li>
+<li>🧠 Train and evaluate the YOLOv8 deep learning model on annotated maritime data</li>
+<li>🌈 Implement Explainable AI techniques to interpret model predictions</li>
+<li>📈 Analyze detection confidence and model behavior</li>
+<li>💡 Build an interactive pipeline for end-user visualization and analysis</li>
+</ul>
+</div>
+
+
+
+<div class="section">
+<h2>💼 Business Goal</h2>
+
+<p>
+Reliable detection of ships and vessels from satellite or aerial imagery has high strategic and commercial value. Potential real-world applications include:
+</p>
+
+<ul>
+<li>🛡️ Maritime safety and early collision warning systems</li>
+<li>🚨 Monitoring of illegal fishing and unauthorized vessels</li>
+<li>🌊 Coastal surveillance and border protection</li>
+<li>📡 Real-time marine traffic analytics</li>
+<li>🧪 Environmental monitoring and pollution control</li>
+<li>🚢 Smart port and harbor management</li>
 </ul>
 
 <p>
-<b>Data Credit:</b>  
-Dataset has been taken from Kaggle:  
+By integrating Explainable AI, this system ensures that decisions made by the AI model can be clearly understood and validated by human operators.
+</p>
+
+</div>
+
+
+
+<div class="section">
+<h2>🗄️ Datasets</h2>
+
+<h3>📑 Data Definition</h3>
+
+<p>
+The dataset used in this project consists of high-resolution aerial images with professionally annotated bounding boxes for ship detection. Annotations are provided in the YOLO format, enabling direct integration with modern object detection frameworks.
+</p>
+
+<h3>ℹ️ About the Data</h3>
+
+<ul>
+<li>🖼️ Approximately <b>26,900 images</b></li>
+<li>🏷️ Single target class: <b>Ship</b></li>
+<li>📂 Organized split: Training / Validation / Testing</li>
+<li>📐 Accurate bounding box annotations</li>
+<li>🛰️ Real-world aerial and satellite imagery</li>
+</ul>
+
+<p>
+<b>Dataset Credit:</b>  
+Data has been sourced from Kaggle:  
 <a href="https://www.kaggle.com/datasets/siddharthkumarsah/ships-in-aerial-images" target="_blank">
-Ships in Aerial Images Dataset
+<i class="fa-brands fa-kaggle"></i> Ships in Aerial Images Dataset
 </a>
 </p>
 
@@ -196,51 +117,49 @@ Ships in Aerial Images Dataset
 
 
 <div class="section">
-<h2><i class="fa fa-chart-line"></i> Analysis</h2>
+<h2>📊 Analysis & Methodology</h2>
 
-<h3>Technologies Used</h3>
+<h3>🛠 Technologies Used</h3>
 
-<span class="badge">Python</span>
-<span class="badge">YOLOv8</span>
-<span class="badge">OpenCV</span>
-<span class="badge">Matplotlib</span>
-<span class="badge">Explainable AI</span>
-<span class="badge">Google Colab</span>
-
-<ul>
-<li>Deep Learning with YOLOv8</li>
-<li>Image Processing using OpenCV</li>
-<li>Visualization with Matplotlib & Seaborn</li>
-<li>Interactive UI in Google Colab</li>
-</ul>
-
-
-<h3>Explainable AI (XAI) Explained</h3>
+<span class="badge">🐍 Python</span>
+<span class="badge">🔥 YOLOv8</span>
+<span class="badge">👁 OpenCV</span>
+<span class="badge">📈 Matplotlib</span>
+<span class="badge">🤖 Explainable AI</span>
+<span class="badge">☁️ Google Colab</span>
 
 <p>
-To make the detection process interpretable, the following XAI methods were implemented:
-</p>
-
-<ul>
-<li>Detection-based visual explanations</li>
-<li>Occlusion Sensitivity Maps</li>
-<li>Confidence distribution analysis</li>
-<li>Heatmap overlays on detected objects</li>
-</ul>
-
-<p>
-These methods help users understand which parts of an image influenced YOLO predictions the most.
+The system is implemented entirely in Python using the Ultralytics YOLOv8 framework for object detection. OpenCV and Matplotlib are used for visualization, while custom occlusion-based techniques are applied for Explainable AI analysis.
 </p>
 
 
-<h3>Use Cases</h3>
+<h3>🧩 Explainable AI (XAI) Approach</h3>
+
+<p>
+Traditional deep learning models act as “black boxes.” To overcome this, the following XAI strategies were incorporated:
+</p>
 
 <ul>
-<li>Automated harbor monitoring</li>
-<li>Illegal ship activity detection</li>
-<li>Real-time maritime analytics</li>
-<li>Remote sensing research</li>
-<li>AI transparency demonstrations</li>
+<li>📦 Bounding-box visualization to explain localized attention</li>
+<li>🌡️ Occlusion Sensitivity Heatmaps to identify important regions</li>
+<li>📉 Confidence score analytics to study model certainty</li>
+<li>🧪 Hard-case mining for error analysis</li>
+<li>🔍 Comparative visual explanations for decision validation</li>
+</ul>
+
+<p>
+These methods allow users to understand <b>why</b> the model predicted a ship in a specific region rather than simply accepting raw predictions.
+</p>
+
+
+<h3>🎯 Practical Use Cases</h3>
+
+<ul>
+<li>🚢 Automated harbor and port monitoring</li>
+<li>🛰️ Satellite image intelligence systems</li>
+<li>🛡️ Maritime defense and surveillance</li>
+<li>📚 Research in remote sensing and AI transparency</li>
+<li>🧠 Educational demonstrations of XAI concepts</li>
 </ul>
 
 </div>
@@ -248,75 +167,111 @@ These methods help users understand which parts of an image influenced YOLO pred
 
 
 <div class="section">
-<h2><i class="fa fa-check-circle"></i> Conclusions</h2>
+<h2>⚠ Limitations</h2>
 
 <p>
-The project successfully demonstrates that:
+This implementation serves as a functional proof-of-concept and has the following limitations:
 </p>
 
 <ul>
-<li>YOLOv8 provides highly accurate ship detection</li>
-<li>Explainable AI improves trust in AI systems</li>
-<li>Occlusion-based heatmaps are effective for interpretability</li>
-<li>The pipeline can be easily extended to other object detection tasks</li>
+<li>🔬 The model was trained on a <b>relatively small batch and limited epochs</b> due to computational constraints</li>
+<li>⚡ Training was conducted on a lightweight configuration for demonstration purposes</li>
+<li>📉 Performance can be significantly improved with larger batch sizes, longer training, and hyperparameter tuning</li>
+<li>🖥️ Real-time deployment would require further optimization</li>
 </ul>
 
 <p>
-This approach bridges the gap between black-box AI models and transparent decision-making systems.
+With access to higher computational resources and extended training, detection accuracy and robustness can be substantially enhanced.
 </p>
+
 </div>
 
 
 
 <div class="section">
-<h2><i class="fa fa-hands-helping"></i> Acknowledgement</h2>
+<h2>✅ Conclusions</h2>
+
+<ul>
+<li>YOLOv8 proves to be an effective and efficient model for ship detection 🚀</li>
+<li>Explainable AI adds transparency and trust to automated systems 🔎</li>
+<li>Occlusion-based heatmaps provide meaningful interpretability 🌈</li>
+<li>The developed pipeline is modular and extensible 🔁</li>
+<li>The approach can be adapted to many other object detection domains 📦</li>
+</ul>
 
 <p>
-Special thanks to:
+Overall, the project demonstrates how advanced deep learning can be combined with XAI to build reliable and human-understandable AI solutions.
+</p>
+
+</div>
+
+
+
+<div class="section">
+<h2>🙏 Acknowledgement</h2>
+
+<p>
+This project would not have been possible without:
 </p>
 
 <ul>
-<li>Kaggle for providing the dataset</li>
-<li>Ultralytics for YOLOv8 framework</li>
-<li>Open-source community for amazing tools</li>
-<li>All researchers working in Explainable AI</li>
+<li>💙 Kaggle community for providing the open dataset</li>
+<li>🔥 Ultralytics for the YOLOv8 framework</li>
+<li>🌍 Open-source developers and researchers in Explainable AI</li>
+<li>📘 Online communities that promote transparent AI research</li>
 </ul>
 </div>
 
 
 
 <div class="section">
-<h2><i class="fa fa-code"></i> How to Use This Repository</h2>
+<h2>🛠️ How to Use This Repository</h2>
 
 <p>Clone the repository:</p>
 
-<div class="code">
+<pre>
 git clone https://github.com/your-username/ship-detection-xai.git
-</div>
+</pre>
 
-<p>Install requirements and run the notebook:</p>
+<p>Install required dependencies:</p>
 
-<div class="code">
+<pre>
 pip install -r requirements.txt
-</div>
+</pre>
 
-<p>Open the Jupyter Notebook or Colab file and execute cells sequentially to train, test, and visualize XAI outputs.</p>
+<p>
+Open the provided Jupyter Notebook or Google Colab file and execute cells sequentially to:
+</p>
+
+<ul>
+<li>Train the YOLOv8 model</li>
+<li>Run predictions on new images</li>
+<li>Generate XAI heatmaps and explanations</li>
+<li>Analyze model performance</li>
+</ul>
+
+<p>
+The system also supports uploading custom images and generating real-time explainability visualizations.
+</p>
 
 </div>
 
 
 
 <div class="footer">
-<p>
-Created by <b>@poronita</b> — feel free to connect! <br><br>
 
+<p>
+Created by <b>@poronita</b> — feel free to connect! 🤝
+</p>
+
+<p>
 <a href="https://linkedin.com/in/prathvibhatti08" target="_blank" style="color:white">
 <i class="fa-brands fa-linkedin"></i> LinkedIn: linkedin.com/in/prathvibhatti08
 </a>
-
-<br><br>
-Always open to collaborations, ideas, and opportunities!
 </p>
+
+<p>Always open to collaborations, ideas, and opportunities! 🌟</p>
+
 </div>
 
 
